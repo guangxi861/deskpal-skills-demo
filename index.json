@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "name": "DeskPal 示例技能仓库",
+  "description": "纯声明式技能：只有提示词模板、参数表单与绑定的子 Agent，不包含任何脚本。",
+  "skills": [
+    {
+      "id": "weekly-brief",
+      "name": "本周动态简报",
+      "category": "资讯",
+      "tagline": "按主题汇总近一周动态，逐条附来源编号",
+      "version": "1.0.0",
+      "agentId": "sa-01",
+      "outputForm": "md",
+      "riskCeiling": "L1",
+      "needsKb": false,
+      "params": [
+        {
+          "key": "topic",
+          "label": "关注主题",
+          "type": "text",
+          "required": false,
+          "placeholder": "如：AI 工具、新能源、造价"
+        },
+        {
+          "key": "depth",
+          "label": "整理深度",
+          "type": "select",
+          "default": "标准",
+          "options": [
+            { "value": "快速", "label": "快速（5 条以内）" },
+            { "value": "标准", "label": "标准（8–12 条）" }
+          ]
+        }
+      ],
+      "promptTemplate": "请联网检索「{{topic}}」近一周的重要动态，按{{depth}}整理成一份简报：\n1. 开头用两三句话概括整体情况；\n2. 分条列出动态，每条写明发生了什么、为什么值得关注；\n3. 每条关键信息标注 [n] 来源编号，并在文末附来源清单；\n4. 搜不到就如实说明，不要编造。\n用户补充：{{user}}"
+    },
+    {
+      "id": "tender-brief",
+      "file": "skills/tender-brief.json"
+    },
+    {
+      "id": "kb-policy-brief",
+      "name": "制度要点卡片",
+      "category": "知识库",
+      "tagline": "从知识库提炼制度要点，逐条标注出处",
+      "version": "1.0.0",
+      "agentId": "sa-02",
+      "outputForm": "chat",
+      "riskCeiling": "L0",
+      "needsKb": true,
+      "params": [
+        {
+          "key": "topic",
+          "label": "制度主题",
+          "type": "text",
+          "required": false,
+          "placeholder": "如：报销流程、请假制度"
+        }
+      ],
+      "promptTemplate": "只依据下面的知识库片段回答，把与「{{topic}}」相关的制度要点逐条列出，每条后面标注 [n] 出处；知识库没写的内容不要补充，没有依据就明确说没找到。\n知识库片段：\n{{kb}}\n用户补充：{{user}}"
+    }
+  ]
+}
