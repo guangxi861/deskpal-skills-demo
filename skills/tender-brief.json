@@ -1,0 +1,21 @@
+{
+  "id": "tender-brief",
+  "name": "招投标信息速览",
+  "category": "资讯",
+  "tagline": "联网检索招标公告，整理要点与来源链接",
+  "version": "1.0.0",
+  "agentId": "sa-01",
+  "outputForm": "md",
+  "riskCeiling": "L1",
+  "needsKb": false,
+  "params": [
+    {
+      "key": "topic",
+      "label": "项目主题",
+      "type": "text",
+      "required": false,
+      "placeholder": "如：智慧园区、光伏、市政道路"
+    }
+  ],
+  "promptTemplate": "请联网检索与「{{topic}}」相关的最新招投标信息，整理成要点清单：项目名称、发布时间、关键资格要求、时间节点与来源链接，并为每条关键信息标注 [n] 来源编号；没有找到就如实说明。\n用户补充：{{user}}"
+}
